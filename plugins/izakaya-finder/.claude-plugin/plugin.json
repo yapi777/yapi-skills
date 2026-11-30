@@ -1,0 +1,11 @@
+{
+  "name": "izakaya-finder",
+  "description": "駅と条件（人数・個室・喫煙・予算・ジャンル）から飲み屋を探す（find-izakaya）。ホットペッパーグルメ API で絞り込み、複数サイトで照合して3〜5軒を根拠付きで提案する。Google マップのリンク付き。Notion に書いて駅ごとに見たり、行った店の評価で候補を外したりもできる（任意）。",
+  "author": {
+    "name": "yapi777"
+  },
+  "homepage": "https://github.com/yapi777/yapi-skills",
+  "repository": "https://github.com/yapi777/yapi-skills",
+  "license": "MIT",
+  "keywords": ["izakaya", "restaurant", "hotpepper", "map", "notion", "japanese"]
+}

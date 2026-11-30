@@ -50,5 +50,12 @@ for plugin in "${PLUGINS[@]}"; do
   fi
 done
 
-command -v node >/dev/null && echo "node: $(node --version)" || echo "WARN: Node.js が見つかりません（research-slides のスクリプトに必要）"
+for plugin in "${PLUGINS[@]}"; do
+  case "$plugin" in
+    research-slides)
+      command -v node >/dev/null && echo "node: $(node --version)" || echo "WARN: Node.js が見つかりません（research-slides のスクリプトに必要）" ;;
+    izakaya-finder)
+      [ -n "${HOTPEPPER_API_KEY:-}" ] || echo "WARN: 環境変数 HOTPEPPER_API_KEY がありません（izakaya-finder に必要。取り方は plugins/izakaya-finder/README.md）" ;;
+  esac
+done
 echo "完了。Claude Code を再起動すると、入れたスキルが /<スキル名> で使えます。"

@@ -36,5 +36,6 @@ foreach ($plugin in $Plugins) {
   }
 }
 
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Warning "Node.js が見つかりません（research-slides のスクリプトに必要）" }
+if (($Plugins -contains "research-slides") -and -not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Warning "Node.js が見つかりません（research-slides のスクリプトに必要）" }
+if (($Plugins -contains "izakaya-finder") -and -not $env:HOTPEPPER_API_KEY) { Write-Warning "環境変数 HOTPEPPER_API_KEY がありません（izakaya-finder に必要。取り方は plugins\izakaya-finder\README.md）" }
 Write-Output "完了。Claude Code を再起動すると、入れたスキルが /<スキル名> で使えます。"

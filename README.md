@@ -10,6 +10,7 @@
 | プラグイン | 入っているスキル | できること | 必要なもの |
 |---|---|---|---|
 | [research-slides](plugins/research-slides/) | `create-doc`、`progress-report-deck` | 研究の記録から発表の構成案を作り、研究室の進捗報告 PowerPoint（4:3）に仕上げる | Python 3.10+、Node.js（PowerPoint は任意） |
+| [izakaya-finder](plugins/izakaya-finder/) | `find-izakaya` | 駅と条件から飲み屋を探し、複数サイトで照合して3〜5軒を根拠付きで提案する。各店と全候補の Google マップのリンク付き。Notion に書いて駅ごとに見たり、行った店の評価で候補を外したりもできる | Python 3.10+、ホットペッパーグルメの API キー（無料） |
 
 ## インストール
 
@@ -22,7 +23,7 @@ Claude Code の中で:
 /plugin install research-slides@yapi-skills
 ```
 
-ターミナルからなら `claude plugin marketplace add yapi777/yapi-skills` → `claude plugin install research-slides@yapi-skills`。
+ほかのプラグインも同じ形で入ります（例: `/plugin install izakaya-finder@yapi-skills`）。ターミナルからなら `claude plugin marketplace add yapi777/yapi-skills` → `claude plugin install research-slides@yapi-skills`。
 
 入れたスキルは `/research-slides:progress-report-deck` のように **`プラグイン名:スキル名`** で呼び出せます（「進捗報告のスライドを作って」のような頼み方でも自動で使われます）。プラグインごとに必要な Python パッケージなどは、各プラグインの README を見てください。
 
@@ -45,7 +46,7 @@ Windows PowerShell では `powershell -ExecutionPolicy Bypass -File setup.ps1 [�
 
 ## プロフィール
 
-氏名・所属・研究分野などの利用者ごとの情報は、スキルの外の **`~/.claude/yapi-skills/profile.md`**（Windows: `%USERPROFILE%\.claude\yapi-skills\profile.md`）に置きます。スキルを更新しても消えません。
+氏名・所属・研究分野、よく使う駅やいつもの予算などの利用者ごとの情報は、スキルの外の **`~/.claude/yapi-skills/profile.md`**（Windows: `%USERPROFILE%\.claude\yapi-skills\profile.md`）に置きます。スキルを更新しても消えません。
 
 初めて使うときにスキルが質問し、保存してよいか確認してから作ります。自分で書く場合のひな形は [profile-template.md](plugins/research-slides/skills/progress-report-deck/references/profile-template.md) です。項目は `## 共通` と、プラグインごとの節（`## research-slides` など）に分かれています。
 
@@ -78,4 +79,6 @@ A collection of [Claude Code](https://code.claude.com/) skills, written in Japan
 
 - **research-slides** — `create-doc` turns research logs, result CSVs and figures into a slide-by-slide outline (Markdown). `progress-report-deck` builds a 4:3 lab progress-report PowerPoint from that outline. Both follow fixed design rules: 16pt minimum text, a two-color theme palette and OMML equations. Requires Python 3.10+ and Node.js. PowerPoint on Windows is optional; it is used for the final visual check.
 
-Install it with `/plugin marketplace add yapi777/yapi-skills`, then `/plugin install research-slides@yapi-skills`. Licensed under MIT.
+- **izakaya-finder** — `find-izakaya` finds places to drink near a station in Japan. It asks for party size, private room, smoking, budget and genre, narrows candidates with the Hot Pepper Gourmet API, cross-checks reviews on several sites, and proposes three to five places with Google Maps links for each place and for all of them at once. Optionally, it writes the proposals to a Notion database grouped by station, skips places you rated low in your own Notion "visited" database, and copies your new ratings there. Requires Python 3.10+ and a free Hot Pepper Gourmet API key.
+
+Install with `/plugin marketplace add yapi777/yapi-skills`, then `/plugin install research-slides@yapi-skills` or `/plugin install izakaya-finder@yapi-skills`. Licensed under MIT.
